@@ -38,5 +38,16 @@ def semestre(x):
     dados['anterior'] = x-1
     return render_template('semestre.html', dados=dados)
 
+@app.route('/verificaridade/<int:idade>')
+def verificaridade(idade):
+    if idade >= 18:
+        return 'Você é maior de idade'
+    else:
+        return 'Você é menor de idade'
+    
+@app.route('/verificaridade2/<int:idade>')
+def verificaridade2(idade):
+    return render_template('idade.html', idade=idade)
+
 if __name__ == '__main__':
     app.run()
